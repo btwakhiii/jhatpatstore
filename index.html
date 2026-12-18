@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jhatpatindia — 10 Min Express</title>
+  <style>
+    :root{--g1:#0b6e23;--g2:#128c2d;--y:#f8cb46;--bg:#f4f6f5;--ink:#16191e;--muted:#6b7280;--line:#e5e7eb}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+    #splash{position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 60%,var(--y) 195%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s ease}
+    #splash.hide{opacity:0;pointer-events:none}
+    .road{position:relative;width:250px;height:62px;border-bottom:3px dashed rgba(255,255,255,.45);margin:12px 0;overflow:hidden}
+    .scooter{position:absolute;bottom:2px;left:-60px;font-size:44px;animation:ride 1s cubic-bezier(.22,.85,.32,1) forwards}
+    @keyframes ride{to{left:98px}}
+    #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(180deg,var(--g1) 0 210px,var(--bg) 210px 100%)}
+    .card{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+    .row{display:flex;gap:8px;margin-top:12px}
+    .prefix{background:#eef6ef;border:1.5px solid #bbf7d0;border-radius:12px;padding:12px 13px;font-weight:900;color:var(--g1)}
+    input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;background:#f9fafb;outline:none}
+    .btn{width:100%;border:0;border-radius:13px;padding:13px;margin-top:12px;background:var(--g2);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+    .btn-y{border:0;border-radius:9px;padding:7px 11px;background:var(--y);color:var(--ink);font-weight:800;font-size:12px;cursor:pointer}
+    .btn-del{border:1px solid #fecaca;border-radius:9px;padding:6px 10px;background:#fef2f2;color:#dc2626;font-weight:800;font-size:11px;cursor:pointer}
+    #appScreen{display:none;padding-bottom:146px}
+    .hero-hdr{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 100%);border-radius:0 0 24px 24px;padding:12px 14px;box-shadow:0 8px 22px rgba(11,110,35,.22)}
+    .hdr-inner{max-width:1120px;margin:0 auto}
+    .loc-row{display:flex;align-items:center;gap:10px;color:#fff;cursor:pointer;user-select:none}
+    .loc-pin{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;font-size:20px}
+    .eta-pill{display:inline-flex;align-items:center;gap:4px;background:var(--y);color:var(--ink);font-size:10px;font-weight:900;padding:2px 8px;border-radius:6px}
+    .addr-line{font-size:14px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .search-box{margin-top:11px;background:#fff;border-radius:14px;padding:2px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+    .search-box input{border:0;background:transparent;padding:10px 4px}
+    .sub-strip{margin-top:9px;text-align:center;color:#ecfdf5;font-size:12px;font-weight:800}
+    .wrap{max-width:1120px;margin:0 auto;padding:12px 14px}
+    .banner{background:linear-gradient(120deg,#084a18 0%,#117728 55%,#1ca33a 100%);border-radius:22px;padding:18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 14px 28px rgba(11,110,35,.22)}
+    .banner-badge{background:var(--y);color:var(--ink);font-size:10px;font-weight:900;padding:4px 10px;border-radius:8px;display:inline-block}
+    .banner h2{margin:8px 0 4px;font-size:21px;line-height:1.15}
+    .banner p{margin:0 0 12px;font-size:12px;opacity:.94;max-width:290px}
+    .banner-cta{background:#fff;color:var(--g1);border:0;border-radius:12px;padding:9px 14px;font-weight:900;font-size:13px;cursor:pointer}
+    .stage-3d{background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.35),rgba(0,0,0,.22));border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:10px 12px;text-align:center;transform:perspective(500px) rotateY(-8deg);box-shadow:0 16px 26px rgba(0,0,0,.32)}
+    .sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+    .sec-title{display:flex;align-items:center;gap:8px}
+    .sec-title h3{margin:0;font-size:17px;font-weight:900}
+    .tag-pink{background:#ffe4e6;color:#be123c;font-size:10px;font-weight:900;padding:3px 7px;border-radius:6px}
+    .view-all{color:var(--g2);font-size:13px;font-weight:800;cursor:pointer}
+    .cat-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+    .cat-row::-webkit-scrollbar{display:none}
+    .cat-tile{min-width:104px;background:#fff;border:2px solid #dcfce7;border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;box-shadow:0 5px 0 #e5e7eb;flex-shrink:0}
+    .cat-tile:nth-child(2){border-color:#dbeafe;background:#f8fbff}
+    .cat-tile:nth-child(3){border-color:#fef08a;background:#fefce8}
+    .cat-tile:nth-child(4){border-color:#ffedd5;background:#fffaf5}
+    .cat-tile.active{border-color:var(--g2);transform:translateY(-2px);box-shadow:0 7px 0 #bbf7d0}
+    .cat-tile .c3d{width:54px;height:54px;margin:0 auto 6px;border-radius:15px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#fff,#e6f4ea);box-shadow:inset 0 -4px 8px rgba(0,0,0,.08),0 6px 12px rgba(0,0,0,.1)}
+    .cat-tile span{font-size:12px;font-weight:800;display:block}
+    .deals-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    @media (min-width:720px){.deals-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}}
+    .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px rgba(15,23,42,.06)}
+    .pimg{position:relative;height:122px;border-radius:15px;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 25%,#fff 0%,#eef2f6 100%);display:grid;place-items:center;box-shadow:inset 0 -8px 14px rgba(15,23,42,.07)}
+    .art-3d{font-size:56px;line-height:1;transform:perspective(420px) rotateX(8deg) rotateY(-8deg);filter:drop-shadow(0 12px 10px rgba(0,0,0,.22))}
+    .off-badge{position:absolute;top:8px;left:8px;background:#e11d48;color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px}
+    .wish-btn{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:999px;border:0;background:rgba(255,255,255,.95);color:#6b7280;font-size:14px;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.1)}
+    .wish-btn.on{color:#e11d48}
+    .meta-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin-top:8px}
+    .rating{color:#111827;font-weight:800}
+    .pname{font-size:14px;font-weight:800;line-height:1.25;margin-top:4px;cursor:pointer}
+    .pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+    .price-now{font-size:15px;font-weight:900;display:block}
+    .price-mrp{font-size:11px;color:#9ca3af;text-decoration:line-through}
+    .add-btn{border:1.5px solid var(--g2);background:#f0fdf4;color:var(--g2);border-radius:10px;padding:6px 12px;font-weight:900;font-size:12px;cursor:pointer}
+    .qty{display:inline-flex;align-items:center;background:var(--g2);color:#fff;border-radius:10px;overflow:hidden}
+    .qty button{border:0;background:transparent;color:#fff;width:26px;height:29px;font-weight:900;cursor:pointer}
+    .qty span{padding:0 6px;font-size:12px;font-weight:800}
+    #cartBar{position:fixed;left:12px;right:12px;bottom:72px;z-index:55;display:none;max-width:1096px;margin:0 auto;background:var(--g1);color:#fff;border-radius:16px;padding:11px 16px;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800;box-shadow:0 12px 26px rgba(11,110,35,.35)}
+    .bnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 9px}
+    .bnav button{border:0;background:transparent;color:#4b5563;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+    .bnav button .ico{padding:4px 14px;border-radius:999px;font-size:16px}
+    .bnav button.active{color:var(--ink)}
+    .bnav button.active .ico{background:#fef08a}
+    .cart-dot{position:absolute;top:0;right:20%;background:#dc2626;color:#fff;font-size:10px;font-weight:900;min-width:17px;height:17px;border-radius:999px;display:none;place-items:center;padding:0 4px}
+    .modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.58);display:none;align-items:flex-end;justify-content:center}
+    @media (min-width:640px){.modal{align-items:center;padding:14px}}
+    .sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px}
+    @media (min-width:640px){.sheet{border-radius:22px}}
+    .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .pill{border:0;background:#f3f4f6;border-radius:999px;padding:6px 10px;font-weight:800;cursor:pointer}
+    .box{background:#f4f6f9;border-radius:12px;padding:11px;margin-bottom:8px}
+    .detail-hero{height:170px;border-radius:18px;background:radial-gradient(circle at 50% 30%,#fff,#e5e7eb);display:grid;place-items:center;font-size:84px;margin-bottom:12px}
+    .prog-wrap{height:7px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:8px 0 12px}
+    .prog-bar{height:100%;background:var(--g2);transition:width .25s ease}
+    .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+    .tab{border:1px solid #d1d5db;background:#f9fafb;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer}
+    .tab.active{background:var(--g2);color:#fff;border-color:var(--g2)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .call-link{color:var(--g2);font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div id="splash" onclick="hideSplash()">
+    <div style="background:#fff;color:#16191e;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:900;">🇮🇳 Jhatpatindia • 10 Min Express</div>
+    <div class="road"><div class="scooter">🛵</div></div>
+    <div style="font-size:30px;font-weight:900;">⚡ Jhatpat<span style="color:#f8cb46;">india</span></div>
+    <div style="font-size:12px;opacity:.85;margin-top:4px;">Tap anywhere to skip</div>
+  </div>
+
+  <section id="loginScreen">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:24px;font-weight:900;">⚡ Jhatpat<span style="color:#128c2d;">india</span></div>
+        <span style="font-size:22px;">🇮🇳</span>
+      </div>
+      <div style="color:#6b7280;font-size:13px;margin-top:4px;">Chips &amp; Kurkure, Cold Drinks, Coffee &amp; Fast Food</div>
+      <div class="row">
+        <div class="prefix">+91</div>
+        <input id="phoneInput" type="tel" maxlength="10" placeholder="9876543210" />
+      </div>
+      <input id="nameInput" type="text" placeholder="Your Name (e.g. Akash)" style="margin-top:10px;" />
+      <button id="loginBtn" type="button" class="btn" onclick="doLogin()">Enter Jhatpatindia →</button>
+    </div>
+  </section>
+
+  <div id="appScreen">
+    <header class="hero-hdr">
+      <div class="hdr-inner">
+        <div class="loc-row" onclick="adminTap()">
+          <div class="loc-pin">📍</div>
+          <div style="min-width:0;flex:1;">
+            <div class="eta-pill">⚡ 10 MIN EXPRESS</div>
+            <div class="addr-line" id="hdrAddr">Home • Tap 5x for Owner Panel (8285) ⌄</div>
+          </div>
+        </div>
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="search" placeholder="Search chips, kurkure, cold drinks, coffee, fast food..." oninput="renderSections()" />
+        </div>
+        <div class="sub-strip">⚡ Jhatpatindia • 10 Min Kirana &amp; Fast Food 🇮🇳</div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <span class="banner-badge">CASH ON DELIVERY • 10 MINS</span>
+          <h2>Jhatpatindia 3D Superstore</h2>
+          <p>Chips &amp; Kurkure, Cold Drinks, Coffee &amp; Fast Food • Zero delivery fee above ₹199</p>
+          <button class="banner-cta" onclick="openModal('couponModal')">Shop Now →</button>
+        </div>
+        <div class="stage-3d">
+          <div style="font-size:44px;line-height:1;">🛒</div>
+          <div style="font-size:11px;font-weight:900;background:#f8cb46;color:#16191e;border-radius:7px;padding:2px 6px;margin-top:4px;">🛵 10 MIN</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title"><h3>Shop by Category</h3><span class="tag-pink">3D AISLES</span></div>
+        <span class="view-all" onclick="setCat('All')">All →</span>
+      </div>
+      <div id="catRow" class="cat-row"></div>
+      <div id="sectionsWrap"></div>
+    </div>
+
+    <div id="cartBar" onclick="openCart()">
+      <span id="cartSummary">0 items • ₹0</span>
+      <span>View Cart →</span>
+    </div>
+
+    <nav class="bnav">
+      <button class="active" id="navHome" onclick="navHome()"><span class="ico">🏠</span>Home</button>
+      <button id="navCats" onclick="setCat('All');scrollToSections()"><span class="ico">▦</span>Categories</button>
+      <button id="navOrders" onclick="openModal('ordersModal')"><span class="ico">🧾</span>Orders</button>
+      <button id="navCart" onclick="openCart()"><span class="cart-dot" id="cartBadge">0</span><span class="ico">🛒</span>Cart</button>
+      <button id="navAcc" onclick="openModal('supportModal')"><span class="ico">👤</span>Account</button>
+    </nav>
+  </div>
+
+  <div id="detailModal" class="modal" onclick="if(event.target===this)closeModal('detailModal')">
+    <div class="sheet">
+      <div class="mhead"><strong id="dCat" style="color:#128c2d;font-size:12px;">CATEGORY</strong><button class="pill" onclick="closeModal('detailModal')">✕</button></div>
+      <div id="dArt" class="detail-hero">🍿</div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+        <div><h3 id="dName" style="margin:0;font-size:20px;"></h3><div id="dUnit" style="font-size:13px;color:#6b7280;"></div></div>
+        <div style="text-align:right;"><strong id="dPrice" style="font-size:20px;"></strong><div id="dMrp" style="font-size:12px;color:#9ca3af;text-decoration:line-through;"></div></div>
+      </div>
+      <p id="dDesc" style="font-size:13px;line-height:1.5;color:#374151;margin:10px 0 14px;"></p>
+      <div id="dAction" style="display:flex;justify-content:flex-end;"></div>
+    </div>
+  </div>
+
+  <div id="couponModal" class="modal" onclick="if(event.target===this)closeModal('couponModal')">
+    <div class="sheet">
+      <div class="mhead"><h3 style="margin:0;">🎟️ Coupon Codes</h3><button class="pill" onclick="closeModal('couponModal')">✕</button></div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>JHATPAT50</strong><div style="font-size:12px;color:#6b7280;">₹50 off above ₹199</div></div><button class="btn-y" onclick="applyCoupon('JHATPAT50')">Apply</button></div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>FIRST100</strong><div style="font-size:12px;color:#6b7280;">₹100 off above ₹399</div></div><button class="btn-y" onclick="applyCoupon('FIRST100')">Apply</button></div>
+      <div class="box" style="display:flex;justify-content:space-between;align-items:center;"><div><strong>FAST20</strong><div style="font-size:12px;color:#6b7280;">20% off on Fast Food</div></div><button class="btn-y" onclick="applyCoupon('FAST20')">Apply</button></div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal" onclick="if(event.target===this)closeModal('cartModal')">
+    <div class="sheet">
+      <div class="mhead"><h3 style="margin:0;">🛒 Your Cart</h3><button class="pill" onclick="closeModal('cartModal')">✕</button></div>
+      <div id="freeShipTxt" style="font-size:12px;font-weight:800;color:#128c2d;"></div>
+      <div class="prog-wrap"><div id="freeShipBar" class="prog-bar" style="width:0%;"></div></div>
+      <div id="cartItems"></div>
+      <div class="box">
+        <strong style="font-size:13px;">Delivery Details</strong>
+        <div class="two" style="margin-top:8px;">
+          <input id="custNameInput" type="text" placeholder="Receiver Name *" />
+          <input id="custPhoneInput" type="tel" maxlength="10" placeholder="10-digit Phone *" />
+        </div>
+        <textarea id="addrInput" rows="2" placeholder="Full Address (house no., area, landmark) *" style="margin-top:8px;"></textarea>
+        <select id="payModeInput" style="margin-top:8px;">
+          <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+          <option value="UPI on Delivery">UPI on Delivery</option>
+        </select>
+      </div>
+      <div id="billBox" class="box"></div>
+      <button class="btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <div id="ordersModal" class="modal" onclick="if(event.target===this)closeModal('ordersModal')">
+    <div class="sheet">
+      <div class="mhead"><h3 style="margin:0;">🧾 My Orders</h3><button class="pill" onclick="closeModal('ordersModal')">✕</button></div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div id="supportModal" class="modal" onclick="if(event.target===this)closeModal('supportModal')">
+    <div class="sheet">
+      <div class="mhead"><h3 style="margin:0;">🎧 Support &amp; Account</h3><button class="pill" onclick="closeModal('supportModal')">✕</button></div>
+      <select id="helpTopic"><option>Delivery Delay</option><option>Missing / Wrong Item</option><option>Payment Help</option></select>
+      <textarea id="helpText" rows="3" placeholder="Apni problem likho..."></textarea>
+      <button class="btn" onclick="sendHelp()">Submit Ticket</button>
+      <div id="helpList" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal" onclick="if(event.target===this)closeModal('adminModal')">
+    <div class="sheet">
+      <div class="mhead"><h3 style="margin:0;">Owner Panel (8285)</h3><button class="pill" onclick="closeModal('adminModal')">✕</button></div>
+      <div class="tabs">
+        <button class="tab active" id="tabOrd" onclick="switchAdminTab('ord')">Orders</button>
+        <button class="tab" id="tabLogs" onclick="switchAdminTab('logs')">Logins</button>
+        <button class="tab" id="tabAdd" onclick="switchAdminTab('add')">Add Item</button>
+        <button class="tab" id="tabDel" onclick="switchAdminTab('del')">Remove</button>
+      </div>
+      <div id="paneOrd"></div>
+      <div id="paneLogs" style="display:none;"></div>
+      <div id="paneAdd" style="display:none;">
+        <input id="newName" placeholder="Product name" style="margin-bottom:8px;" />
+        <div class="two" style="margin-bottom:8px;">
+          <input id="newPrice" type="number" placeholder="Price (₹)" />
+          <input id="newUnit" placeholder="Unit (52 g, 1 pc)" />
+        </div>
+        <select id="newCat" style="margin-bottom:8px;"></select>
+        <textarea id="newDesc" rows="2" placeholder="Description..."></textarea>
+        <button class="btn" onclick="addProduct()">+ Save Product</button>
+      </div>
+      <div id="paneDel" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    var CATS = ["Chips & Kurkure", "Cold Drinks", "Coffee", "Fast Food"];
+    var CAT_EMOJI = { "Chips & Kurkure": "🥨", "Cold Drinks": "🥤", "Coffee": "🧋", "Fast Food": 
